@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/css/style.css">
+
+<h1>Thêm lịch</h1>
+
+<form method="POST" enctype="multipart/form-data">
+<input name="patientName" placeholder="Nhập tên bệnh nhân" required>
+<input name="doctorName" placeholder="Nhập tên bác sĩ" required>
+<input name="specialty" placeholder="Nhập ghi chú (VD: Tim mạch)">
+<input type="date" name="appointmentDate" id="dateInput" required>
+<input type="number" name="fee" min="1" placeholder="Nhập phí khám (VND)" required>
+
+
+
+<select name="status">
+<option>Pending</option>
+<option>Confirmed</option>
+<option>Done</option>
+<option>Cancelled</option>
+</select>
+
+<input type="file" name="image">
+<button>Save</button>
+</form>
+
+<script>
+const now=new Date();
+const vn=new Date(now.getTime()+7*60*60*1000);
+document.getElementById("dateInput").min=vn.toISOString().split("T")[0];
+</script>

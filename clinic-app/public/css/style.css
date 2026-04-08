@@ -1,0 +1,266 @@
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Segoe UI', Arial;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.top-bar input {
+  padding: 8px;
+  width: 250px;
+}
+
+/* ===== BUTTON ===== */
+button, .btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-add {
+  background: #27ae60;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.box {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.pending { color: orange; }
+.confirmed { color: blue; }
+.done { color: green; }
+.cancelled { color: red; }
+
+/* ===== FORM (ADD / EDIT) ===== */
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* ===== CARD LIST ===== */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.card p {
+  margin: 4px 0;
+  color: #555;
+}
+
+/* ===== STATUS ===== */
+.status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+}
+
+.status.pending { background: orange; }
+.status.confirmed { background: blue; }
+.status.done { background: green; }
+.status.cancelled { background: red; }
+
+/* ===== ACTION ===== */
+.actions {
+  margin-top: 10px;
+}
+
+.actions a {
+  margin-right: 5px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.edit { color: #2980b9; }
+.delete { color: red; }
+.detail { color: green; }
+
+/* ===== DETAIL PAGE ===== */
+.detail-box {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.detail-box img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* ===== BACK BUTTON ===== */
+a {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  color: #3498db;
+}
+/* ===== STAT BOX (GIỐNG HÌNH) ===== */
+.stat-wrapper {
+  background: #f9f9f9;
+  border-left: 5px solid #e74c3c;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-wrapper p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.total b {
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+/* TAG STYLE */
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-left: 8px;
+  border-radius: 20px;
+  font-size: 13px;
+  background: #eee;
+}
+
+/* màu từng trạng thái */
+.tag.pending {
+  background: #ffe0b2;
+  color: #e67e22;
+}
+
+.tag.confirmed {
+  background: #d6eaff;
+  color: #3498db;
+}
+
+.tag.done {
+  background: #d4f5dd;
+  color: #27ae60;
+}
+
+.tag.cancelled {
+  background: #ffd6d6;
+  color: #e74c3c;
+}
+/* ===== DETAIL PAGE ===== */
+.detail-card {
+  max-width: 800px;
+  margin: 20px auto;
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.detail-card img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-info h2 {
+  margin-top: 0;
+}
+
+.detail-info p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+/* ACTION */
+.detail-actions {
+  margin-top: 15px;
+}
+
+.btn-back {
+  margin-right: 10px;
+  text-decoration: none;
+  color: #3498db;
+}
+
+.btn-edit {
+  text-decoration: none;
+  color: #e67e22;
+}

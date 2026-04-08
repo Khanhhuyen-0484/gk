@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clinic Management</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h1>Quản lý lịch khám</h1>
+
+<div class="top-bar">
+  <a href="/add" class="btn btn-add"> Thêm lịch khám mới</a>
+
+  <form>
+    <input name="keyword" placeholder="Tìm kiếm bệnh nhân, bác sĩ...">
+    <button class="btn">Tìm kiếm</button>
+  </form>
+</div>
+
+<!-- ===== STAT BOX ===== -->
+<div class="stat-wrapper">
+
+  <p class="total">
+    Tổng phí (trừ Cancelled):
+    <b><%= totalFee %> VND</b>
+  </p>
+
+  <p>
+    Thống kê trạng thái:
+    <span class="tag pending">Pending: <%= stats.Pending %></span>
+    <span class="tag confirmed">Confirmed: <%= stats.Confirmed %></span>
+    <span class="tag done">Done: <%= stats.Done %></span>
+    <span class="tag cancelled">Cancelled: <%= stats.Cancelled %></span>
+  </p>
+
+</div>
+
+<!-- ===== CARD LIST ===== -->
+<div class="card-container">
+<% data.forEach(x => { %>
+  <div class="card">
+
+    <img src="<%= x.noteImageUrl || 'https://via.placeholder.com/250' %>">
+
+    <h3><%= x.patientName %></h3>
+    <p>Bác sĩ: <%= x.doctorName %></p>
+    <p>Ghi chú: <%= x.specialty %></p>
+    <p>Lịch:<%= x.appointmentDate %></p>
+    <p>Phí: <%= x.fee %> VND</p>
+
+    <span class="status 
+      <%= x.status === 'Pending' ? 'pending' :
+          x.status === 'Confirmed' ? 'confirmed' :
+          x.status === 'Done' ? 'done' : 'cancelled' %>">
+      <%= x.status %>
+    </span>
+
+    <div class="actions">
+      <a class="detail" href="/detail/<%= x.appointmentId %>">Chi tiết</a>
+      <a class="edit" href="/edit/<%= x.appointmentId %>">Sửa</a>
+      <a class="delete" href="/delete/<%= x.appointmentId %>">Xóa</a>
+    </div>
+
+  </div>
+<% }) %>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chi tiết lịch khám</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h1>Chi tiết lịch khám</h1>
+
+<div class="detail-card">
+
+  <img src="<%= item.noteImageUrl || 'https://via.placeholder.com/400' %>">
+
+  <div class="detail-info">
+    <h2><%= item.patientName %></h2>
+
+    <p><b>Bác sĩ:</b> <%= item.doctorName %></p>
+    <p><b> Ghi chú:</b> <%= item.specialty %></p>
+    <p><b>Ngày khám:</b> <%= item.appointmentDate %></p>
+    <p><b> Phí khám:</b> <%= item.fee %> VND</p>
+
+    <p>
+      <b>Trạng thái:</b>
+      <span class="status 
+        <%= item.status === 'Pending' ? 'pending' :
+            item.status === 'Confirmed' ? 'confirmed' :
+            item.status === 'Done' ? 'done' : 'cancelled' %>">
+        <%= item.status %>
+      </span>
+    </p>
+
+    <div class="detail-actions">
+      <a href="/" class="btn-back">⬅ Quay lại</a>
+      <a href="/edit/<%= item.appointmentId %>" class="btn-edit">✏️ Sửa</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

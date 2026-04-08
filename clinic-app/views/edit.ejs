@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="/css/style.css">
+
+<h1>Sửa</h1>
+
+<form method="POST" enctype="multipart/form-data">
+<input name="patientName" value="<%= item.patientName %>">
+<input name="doctorName" value="<%= item.doctorName %>">
+<input name="specialty" value="<%= item.specialty %>">
+
+<input type="date" name="appointmentDate" id="dateInput"
+value="<%= item.appointmentDate %>">
+
+<input type="number" name="fee" value="<%= item.fee %>" min="1">
+
+<select name="status">
+<option <%= item.status==='Pending'?'selected':'' %>>Pending</option>
+<option <%= item.status==='Confirmed'?'selected':'' %>>Confirmed</option>
+<option <%= item.status==='Done'?'selected':'' %>>Done</option>
+<option <%= item.status==='Cancelled'?'selected':'' %>>Cancelled</option>
+</select>
+
+<input type="hidden" name="oldImage" value="<%= item.noteImageUrl %>">
+<input type="file" name="image">
+
+<button>Update</button>
+</form>
+
+<script>
+const now=new Date();
+const vn=new Date(now.getTime()+7*60*60*1000);
+document.getElementById("dateInput").min=vn.toISOString().split("T")[0];
+</script>
